@@ -38,7 +38,11 @@ def browser_page(tmp_path):
 
 
 def fill(page):
-    page.locator('[name="name"]').fill("Alex")
+    page.get_by_text("Регистрация", exact=True).click()
+    page.locator('[name="email"]').fill("alex@example.com")
+    page.locator('[name="password"]').fill("password123")
+    page.get_by_text("Зарегистрироваться", exact=True).click()
+    page.get_by_text("Выйти", exact=True).wait_for()
     page.locator('[name="day"]').fill("2027-01-01")
 
 
@@ -50,7 +54,7 @@ def test_create_and_cancel(browser_page):
     browser_page.get_by_text("Забронировать", exact=True).click()
     expect(browser_page.locator("#message")).to_contain_text("2000")
     browser_page.get_by_text("Отменить", exact=True).click()
-    expect(browser_page.locator("#items")).to_contain_text("cancelled")
+    expect(browser_page.locator("#items")).to_contain_text("Отменено")
 
 
 @pytest.mark.e2e
@@ -58,6 +62,5 @@ def test_invalid_time(browser_page):
     from playwright.sync_api import expect
 
     fill(browser_page)
-    browser_page.locator('[name="start"]').fill("18")
-    browser_page.get_by_text("Забронировать", exact=True).click()
-    expect(browser_page.locator("#message")).to_contain_text("Время вне рабочего дня")
+    browser_page.locator('[name="start"]').select_option("17")
+    expect(browser_page.locator('[name="hours"] option')).to_have_count(1)

@@ -1,11 +1,9 @@
 import os
 from dataclasses import asdict
-from http.server import HTTPServer
 from typing import Any
 
 from booking.repository import Repository
 from booking.service import BookingService
-from booking.web import Handler
 
 FILE = os.environ.get("BOOKINGS_FILE", "bookings.json")
 
@@ -23,10 +21,13 @@ def load() -> list[dict[str, Any]]:
 
 
 def main() -> None:
-    Handler.actions = {"/api/bookings": create, "/api/cancel": lambda d: cancel(d.get("id"))}
-    Handler.list_rows = staticmethod(load)
-    HTTPServer(("127.0.0.1", int(os.environ.get("PORT", "8000"))), Handler).serve_forever()
+    from vercel_app import app
+
+    app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "8000")))
 
 
 if __name__ == "__main__":
+    import sys
+
+    sys.modules["app"] = sys.modules[__name__]
     main()
