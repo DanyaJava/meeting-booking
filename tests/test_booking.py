@@ -9,12 +9,15 @@ def storage(tmp_path, monkeypatch):
 
 
 def payload(**changes):
-    return dict(name="Alex", room="Small", day="2027-01-01", start=9,
-                hours=1, guests=2) | changes
+    return (
+        dict(name="Alex", room="Small", day="2027-01-01", start=9, hours=1, guests=2)
+        | changes
+    )
 
 
-@pytest.mark.parametrize("room,price", [("Small", 2000), ("Medium", 3500),
-                                         ("Large", 5000), ("Board", 8000)])
+@pytest.mark.parametrize(
+    "room,price", [("Small", 2000), ("Medium", 3500), ("Large", 5000), ("Board", 8000)]
+)
 def test_rates(room, price):
     assert app.create(payload(room=room))["price"] == price
 
@@ -24,9 +27,20 @@ def test_discount(hours, price):
     assert app.create(payload(hours=hours))["price"] == price
 
 
-@pytest.mark.parametrize("changes", [{"hours": 0}, {"start": 8}, {"start": 18},
-                                     {"guests": 5}, {"guests": 0}, {"name": " "},
-                                     {"room": "X"}, {"day": "bad"}, {"hours": True}])
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"hours": 0},
+        {"start": 8},
+        {"start": 18},
+        {"guests": 5},
+        {"guests": 0},
+        {"name": " "},
+        {"room": "X"},
+        {"day": "bad"},
+        {"hours": True},
+    ],
+)
 def test_invalid(changes):
     with pytest.raises(ValueError):
         app.create(payload(**changes))

@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 bookings.json
 *.sqlite3
+
+*.sqlite3
