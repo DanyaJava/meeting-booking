@@ -32,8 +32,15 @@ class BookingService:
         if any(overlaps(row, room, day, start, hours) for row in rows):
             raise ValueError("Комната уже занята")
         row = Booking(
-            uuid4().hex, name, room, day, start, hours, guests,
-            price_for(room, hours), ACTIVE,
+            uuid4().hex,
+            name,
+            room,
+            day,
+            start,
+            hours,
+            guests,
+            price_for(room, hours),
+            ACTIVE,
         )
         rows.append(row)
         self.repository.save(rows)

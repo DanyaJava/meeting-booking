@@ -23,9 +23,14 @@ def load() -> list[dict[str, Any]]:
 
 
 def main() -> None:
-    Handler.actions = {"/api/bookings": create, "/api/cancel": lambda d: cancel(d.get("id"))}
+    Handler.actions = {
+        "/api/bookings": create,
+        "/api/cancel": lambda d: cancel(d.get("id")),
+    }
     Handler.list_rows = staticmethod(load)
-    HTTPServer(("127.0.0.1", int(os.environ.get("PORT", "8000"))), Handler).serve_forever()
+    HTTPServer(
+        ("127.0.0.1", int(os.environ.get("PORT", "8000"))), Handler
+    ).serve_forever()
 
 
 if __name__ == "__main__":
