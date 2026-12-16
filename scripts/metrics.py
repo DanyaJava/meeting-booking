@@ -10,9 +10,20 @@ from radon.complexity import cc_visit
 def measure(root: Path) -> None:
     files = [root / "app.py", *sorted((root / "booking").glob("*.py"))]
     result = subprocess.run(
-        [sys.executable, "-m", "ruff", "check", "--select", "E,F,I,UP,B,SIM,C90",
-         "--output-format", "json", *map(str, files)],
-        capture_output=True, text=True, check=False,
+        [
+            sys.executable,
+            "-m",
+            "ruff",
+            "check",
+            "--select",
+            "E,F,I,UP,B,SIM,C90",
+            "--output-format",
+            "json",
+            *map(str, files),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
     )
     blocks = [block for file in files for block in cc_visit(file.read_text("utf-8"))]
     print(len(json.loads(result.stdout)), max(b.complexity for b in blocks), len(files))
