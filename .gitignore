@@ -3,3 +3,4 @@ __pycache__/
 .ruff_cache/
 .venv/
 bookings.json
+*.sqlite3

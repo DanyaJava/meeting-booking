@@ -17,3 +17,6 @@ git push origin feature/tests
 Если GitHub показывает лишние merge-коммиты, это результат локальной истории;
 изменения файлов остаются поэтапными. После проверок и исправлений создайте отдельный
 PR с результатами Ruff/Radon и заполненной таблицей. Не выдавайте локальные merge за PR.
+
+Создайте Issue #4 для Vercel, отправьте `git push origin feature/vercel`, откройте
+PR feature/vercel → main и выполните merge. Затем импортируйте main в Vercel.
